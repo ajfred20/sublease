@@ -68,7 +68,7 @@ export function Hero() {
       >
         <div className="overflow-hidden rounded-[24px] border border-white/15 bg-[#0d2417]/90 p-2 shadow-[0_40px_100px_-35px_rgba(7,20,13,0.85)] backdrop-blur-sm sm:rounded-[32px] sm:p-3">
           <img
-            src="/og-image.png"
+            src="/og-image.jpg"
             alt="SubLease operator-managed subscription dashboard preview"
             className="block h-auto w-full rounded-[18px] object-cover sm:rounded-[24px]"
           />

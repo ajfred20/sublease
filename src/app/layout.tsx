@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     url: "/",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "SubLease — Own your slot. Keep your account.",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     title: "SubLease — Own your slot. Keep your account.",
     description:
       "Official invites and PIN-locked profiles across top subscriptions with 1, 3, or 6-month plans via Paystack or USDT/USDC.",
-    images: ["/og-image.png"],
+    images: ["/og-image.jpg"],
   },
 };
 
