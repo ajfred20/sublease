@@ -14,7 +14,7 @@ export function Hero() {
         <GradientASCII
           colors={["#07140d", "#15803d", "#14532d", "#dcfce7"]}
           shape="horizon"
-          characters=" =+xX0S8#@"
+          characters=" =+xX0$8#@"
           cellSize={18}
           density={0.8}
           glyphOpacity={0.85}
