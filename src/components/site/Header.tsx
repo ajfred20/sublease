@@ -86,7 +86,7 @@ export function Header() {
 
           <div className="hidden shrink-0 md:block">
             <ButtonLink
-              href="#pricing"
+              href="/dashboard"
               size="sm"
               icon={
                 <HugeiconsIcon
@@ -139,7 +139,7 @@ export function Header() {
               ))}
             </nav>
             <ButtonLink
-              href="#pricing"
+              href="/dashboard"
               onClick={() => setOpen(false)}
               className="mt-4 w-full"
               icon={
