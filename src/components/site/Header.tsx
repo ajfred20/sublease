@@ -15,6 +15,25 @@ import { cn } from "@/lib/cn";
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isSignedIn, setIsSignedIn] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    fetch("/api/auth/session", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active) return;
+        setIsSignedIn(Boolean(data?.user ?? data?.session?.user));
+      })
+      .catch(() => {
+        if (active) setIsSignedIn(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -27,9 +46,7 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    if (!open) {
-      return;
-    }
+    if (!open) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -40,6 +57,8 @@ export function Header() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
+
+  const buttonLabel = isSignedIn ? "Go to dashboard" : "Browse Slots";
 
   return (
     <header
@@ -96,7 +115,7 @@ export function Header() {
                 />
               }
             >
-              Browse Slots
+              {buttonLabel}
             </ButtonLink>
           </div>
 
@@ -150,7 +169,7 @@ export function Header() {
                 />
               }
             >
-              Browse Slots
+              {buttonLabel}
             </ButtonLink>
           </div>
         ) : null}
